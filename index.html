@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicFix - Fix Your City, One Report at a Time</title>
+    <meta name="description" content="CivicFix empowers citizens to report, track, and resolve local issues.">
+    <!-- Fonts and Icons -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Notification Popup -->
+    <div id="notificationPopup" class="notification-popup hidden">
+        <i class="fas fa-check-circle"></i> <span id="notif-text">Success!</span>
+    </div>
+
+    <!-- Theme Toggle (Fixed top left) -->
+    <button id="themeToggle" class="global-theme-btn" aria-label="Toggle Theme">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- AUTHENTICATION VIEW -->
+    <div id="auth-view" class="auth-container">
+        <div class="auth-card glass-card 3d-card">
+            <div class="text-center mb-4">
+                <i class="fas fa-city" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                <h2>Welcome to <span class="text-primary">CivicFix</span></h2>
+                <p>Login to continue improving your city.</p>
+            </div>
+
+            <div class="demo-credentials mb-4">
+                <p><small><strong>Admin:</strong> admin / admin123</small></p>
+                <p><small><strong>User:</strong> user / user123</small></p>
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginUsername">Username</label>
+                    <div class="input-icon">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="loginUsername" placeholder="Enter username" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <div class="input-icon">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="loginPassword" placeholder="Enter password" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 mt-2">Login <i
+                        class="fas fa-sign-in-alt"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- USER VIEW -->
+    <div id="user-view" class="hidden">
+        <!-- User Navbar -->
+        <nav class="navbar glass">
+            <div class="logo"><i class="fas fa-city text-primary"></i> CivicFix</div>
+            <ul class="nav-links">
+                <li><a href="#user-home">Home</a></li>
+                <li><a href="#report">Report</a></li>
+                <li><a href="#user-profile">My Dashboard</a></li>
+                <li><a href="#map">Map</a></li>
+            </ul>
+            <button class="menu-toggle" aria-label="Toggle Menu"><i class="fas fa-bars"></i></button>
+            <button class="logout-btn btn" style="padding: 0.5rem 1.2rem; font-size: 0.9rem;"><i
+                    class="fas fa-sign-out-alt"></i> Logout</button>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="user-home" class="hero user-hero">
+            <div class="hero-content">
+                <h1 class="fade-in-up">Fix Your City, <br><span class="text-primary">One Report at a Time</span></h1>
+                <p class="fade-in-up delay-1">Welcome back, <span id="welcomeUserName"
+                        class="text-secondary font-weight-bold">Citizen</span>! Report issues and track their resolution
+                    easily.</p>
+                <a href="#report" class="btn btn-primary fade-in-up delay-2">Start Reporting <i
+                        class="fas fa-arrow-right"></i></a>
+            </div>
+        </section>
+
+        <!-- Report Issue Page -->
+        <section id="report" class="section report-section">
+            <div class="container layout-grid">
+                <div class="section-text">
+                    <h2>Report a <span class="text-primary">Civic Issue</span></h2>
+                    <p>Alert local authorities immediately to prioritize resources and keep your community safe.</p>
+                    <div class="issue-icons">
+                        <div class="issue-icon-box 3d-card"><i class="fas fa-trash-alt text-secondary"></i> Garbage
+                        </div>
+                        <div class="issue-icon-box 3d-card"><i class="fas fa-tint text-accent"></i> Leak</div>
+                        <div class="issue-icon-box 3d-card"><i class="fas fa-road text-primary"></i> Road</div>
+                        <div class="issue-icon-box 3d-card"><i class="fas fa-shield-alt text-secondary"></i> Safety
+                        </div>
+                    </div>
+                </div>
+                <div class="form-container glass-card 3d-card floating-card">
+                    <form id="reportForm">
+                        <div class="form-group">
+                            <label for="issueType">Issue Type</label>
+                            <select id="issueType" required>
+                                <option value="" disabled selected>Select an Issue</option>
+                                <option value="Garbage">Garbage / Sanitation</option>
+                                <option value="Water Leak">Water Leakage</option>
+                                <option value="Road Damage">Road Damage</option>
+                                <option value="Public Safety">Public Safety</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description</label>
+                            <textarea id="description" rows="3" placeholder="Describe the severity..."
+                                required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" placeholder="e.g. 5th Ave" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="fas fa-paper-plane"></i> Submit
+                            Report</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Profile & Best Feature Section -->
+        <section id="user-profile" class="section dashboard-bg">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2>My Citizen <span class="text-secondary">Dashboard</span></h2>
+                    <p>View your personal impact, reported issues, and profile details all in one place.</p>
+                </div>
+
+                <div class="profile-layout">
+                    <!-- Profile Card -->
+                    <div class="glass-card 3d-card profile-card text-center">
+                        <div class="profile-avatar mb-3">
+                            <i class="fas fa-user-astronaut"></i>
+                        </div>
+                        <h3 id="profileName">User Name</h3>
+                        <p class="text-muted"><i class="fas fa-id-badge"></i> Citizen ID: #C8842</p>
+                        <p class="text-muted"><i class="fas fa-map-marker-alt"></i> Metro District</p>
+
+                        <div class="profile-stats mt-4">
+                            <div class="p-stat">
+                                <h4 id="userTotalReports" class="text-primary">0</h4>
+                                <p>Reported</p>
+                            </div>
+                            <div class="p-stat">
+                                <h4 id="userResolvedReports" class="text-secondary">0</h4>
+                                <p>Resolved</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User's Issue List -->
+                    <div class="user-issues-container">
+                        <h3 class="mb-4"><i class="fas fa-list-alt text-primary"></i> My Recent Reports</h3>
+                        <div id="userIssuesList" class="user-issue-list">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div id="noUserIssues" class="hidden text-center p-4">
+                            <p>You haven't reported any issues yet.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Map Section (Simulation) -->
+        <section id="map" class="section map-section">
+            <div class="container">
+                <div class="text-center mb-5 fade-in">
+                    <h2>Visualizing <span class="text-accent">Impact</span></h2>
+                    <p>Interactive map view revealing hotspots. (Simulation module)</p>
+                </div>
+                <div class="map-container glass-card zoom-in map-glow-effect">
+                    <div class="map-overlay">
+                        <div class="map-pin pulse-pin tooltip-trigger" style="top: 35%; left: 45%;"
+                            data-tooltip="Road Damage"><i class="fas fa-map-marker-alt text-primary drop-shadow"></i>
+                        </div>
+                        <div class="map-pin pulse-pin tooltip-trigger" style="top: 60%; left: 25%;"
+                            data-tooltip="Garbage"><i class="fas fa-map-marker-alt text-secondary drop-shadow"></i>
+                        </div>
+                        <div class="map-pin tooltip-trigger resolved-pin" style="top: 45%; left: 70%;"
+                            data-tooltip="Water Leak (Resolved)"><i
+                                class="fas fa-check-circle text-secondary drop-shadow"></i></div>
+                    </div>
+                    <div class="abstract-map"></div>
+                    <div class="radar-scan"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ADMIN VIEW -->
+    <div id="admin-view" class="hidden">
+        <!-- Admin Navbar -->
+        <nav class="navbar glass admin-nav">
+            <div class="logo"><i class="fas fa-shield-alt text-secondary"></i> CivicFix Admin</div>
+            <ul class="nav-links">
+                <li><a href="#admin-overview">Analysis</a></li>
+                <li><a href="#admin-issues">Manage Issues</a></li>
+            </ul>
+            <button class="logout-btn btn btn-danger"
+                style="background:#e74c3c; color:white; border:none; padding: 0.5rem 1.2rem; border-radius:30px;"><i
+                    class="fas fa-sign-out-alt"></i> Logout</button>
+        </nav>
+
+        <section id="admin-overview" class="section" style="padding-top: 120px;">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2>Admin <span class="text-secondary">Analysis Hub</span></h2>
+                    <p>Overview of city health, resolution times, and pending tickets.</p>
+                </div>
+
+                <!-- Admin Stats & Progress -->
+                <div class="admin-stats-grid mb-5">
+                    <div class="glass-card 3d-card stat-box">
+                        <i class="fas fa-ticket-alt text-primary"></i>
+                        <h3 id="adminTotal">0</h3>
+                        <p>Total Reports</p>
+                    </div>
+                    <div class="glass-card 3d-card stat-box">
+                        <i class="fas fa-clock text-accent"></i>
+                        <h3 id="adminPending">0</h3>
+                        <p>Pending Escalation</p>
+                    </div>
+                    <div class="glass-card 3d-card stat-box">
+                        <i class="fas fa-check-double text-secondary"></i>
+                        <h3 id="adminResolved">0</h3>
+                        <p>Successfully Resolved</p>
+                    </div>
+                </div>
+
+                <!-- Analysis Chart Simulation -->
+                <div class="glass-card 3d-card analysis-card mb-5">
+                    <h3 class="mb-4"><i class="fas fa-chart-line text-primary"></i> Issue Resolution Analysis</h3>
+                    <div class="progress-container">
+                        <div class="progress-label"><span>Garbage</span> <span id="gb-pct">0%</span></div>
+                        <div class="progress-bar">
+                            <div id="gb-bar" class="progress-fill bg-secondary" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label"><span>Water Leak</span> <span id="wl-pct">0%</span></div>
+                        <div class="progress-bar">
+                            <div id="wl-bar" class="progress-fill bg-accent" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label"><span>Road Damage</span> <span id="rd-pct">0%</span></div>
+                        <div class="progress-bar">
+                            <div id="rd-bar" class="progress-fill bg-primary" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-label"><span>Public Safety</span> <span id="ps-pct">0%</span></div>
+                        <div class="progress-bar">
+                            <div id="ps-bar" class="progress-fill bg-danger"
+                                style="width: 0%; background-color:#e74c3c;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Manage Issues Database -->
+        <section id="admin-issues" class="section dashboard-bg">
+            <div class="container">
+                <div class="dashboard-header">
+                    <h2><i class="fas fa-database text-accent"></i> Live Report <span
+                            class="text-secondary">Database</span></h2>
+                    <div class="filter-group glass-card"
+                        style="padding: 0.8rem; border-radius: 12px; transform: none; box-shadow: none;">
+                        <label for="adminFilterType"><i class="fas fa-filter text-primary"></i> Filter:</label>
+                        <select id="adminFilterType" class="glass-input">
+                            <option value="All">All Statuses</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive glass-card mt-4" style="padding:0; overflow:hidden;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Citizen</th>
+                                <th>Issue Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adminTableBody">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <div id="noAdminIssues" class="hidden text-center p-5">
+                        <p>No records found in database.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Map Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
